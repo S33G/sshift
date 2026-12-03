@@ -27,17 +27,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run build
       - uses: actions/configure-pages@v5
         id: pages
-        with:
-          static_site_generator: vite
-      - name: Set GitHub Pages base path
-        run: |
-          node --input-type=module -e "import { writeFileSync } from 'node:fs'; writeFileSync('src/pages-base.json', JSON.stringify({ base: process.env.PAGES_BASE }))"
+      - name: Build for GitHub Pages
+        run: npm run build
         env:
-          PAGES_BASE: ${{ steps.pages.outputs.base_path }}
-      - run: npm run build
+          SSHIFT_PAGES_BASE: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
