@@ -1,0 +1,47 @@
+[
+  {
+    "bits": 256,
+    "id": 1001,
+    "fingerprint": "SHA256:d+gnEkJdbWxJZtVeJJyXk6CoM9l9Biyps0gFSfP5acM"
+  },
+  {
+    "bits": 2048,
+    "id": 1002,
+    "fingerprint": "SHA256:WvMMj6jL4+TXDjEfiZxFUKAU0HVzpmk5kreqyH4FXVs"
+  },
+  {
+    "bits": 3072,
+    "id": 1003,
+    "fingerprint": "SHA256:fUl3XO5Bm1brPNWVdIG440uqhVU6jA1EX3uT8b2aeJM"
+  },
+  {
+    "bits": 256,
+    "id": 1004,
+    "fingerprint": "SHA256:EgWIitvq8tV0ukZaRR7dL4P5zFnC7OS8VfO30PaZ4kM"
+  },
+  {
+    "bits": 4096,
+    "id": 1005,
+    "fingerprint": "SHA256:edMfWOc9CgQIm4g8GIzQxvH8lGlZeonSTSmumYW11fM"
+  },
+  {
+    "bits": 384,
+    "id": 1006,
+    "fingerprint": "SHA256:fKq+IVDnMKv4SVk8t5IZtLjtepF+Y3xSspk+mLcUar0"
+  },
+  {
+    "bits": 521,
+    "id": 1007,
+    "fingerprint": "SHA256:NHkOMK1v8OJbJTL0sejVTPBMOPBPSIZLBy0235FLzoU"
+  },
+  {
+    "bits": 1024,
+    "id": 1008,
+    "fingerprint": "SHA256:vpT4pNVGkODoU+llYs113OalXgvXIQXT6NIEw5cJihU"
+  },
+  {
+    "bits": 1024,
+    "id": 1009,
+    "fingerprint": "SHA256:uI9n3V9W37dIEuL5CdVIBcHYLeP6tqHhbtpcmTyeHpQ"
+  }
+]

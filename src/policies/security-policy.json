@@ -1,0 +1,117 @@
+{
+  "version": "1.0.0",
+  "effectiveDate": "2026-12-03",
+  "sources": {
+    "github": "https://github.blog/changelog/2026-09-22-security-improvements-for-ssh/",
+    "wire": "https://www.rfc-editor.org/rfc/rfc4253",
+    "ed": "https://www.rfc-editor.org/rfc/rfc8709",
+    "ssh": "https://man.openbsd.org/ssh-keygen",
+    "pq": "https://www.openssh.org/pq.html",
+    "hybrid": "https://datatracker.ietf.org/doc/html/draft-ietf-sshm-composite-sigs-01"
+  },
+  "rules": {
+    "RSA-LOW": {
+      "severity": "deprecated",
+      "rationale": "RSA modulus is below 2048 bits.",
+      "recommendation": "Replace this key after testing a compatible replacement.",
+      "quantumResistant": false,
+      "sources": [
+        "github",
+        "wire"
+      ]
+    },
+    "RSA-MID": {
+      "severity": "priority-migration",
+      "rationale": "RSA modulus is between 2048 and 3071 bits.",
+      "recommendation": "Prioritise rotation to a tested Ed25519 key where compatible.",
+      "quantumResistant": false,
+      "sources": [
+        "github"
+      ]
+    },
+    "RSA-HIGH": {
+      "severity": "migration-recommended",
+      "rationale": "This RSA modulus is at least 3072 bits. RSA is still classical cryptography.",
+      "recommendation": "Plan a tested migration; keep RSA where compatibility requires it.",
+      "quantumResistant": false,
+      "sources": [
+        "github"
+      ]
+    },
+    "DSA": {
+      "severity": "deprecated",
+      "rationale": "DSA is a legacy SSH key type.",
+      "recommendation": "Replace this key with a tested modern alternative.",
+      "quantumResistant": false,
+      "sources": [
+        "ssh",
+        "wire"
+      ]
+    },
+    "ED25519": {
+      "severity": "recommended",
+      "rationale": "Ed25519 is a modern classical authentication format, not quantum-resistant.",
+      "recommendation": "Keep if still needed. Track your service’s post-quantum support.",
+      "quantumResistant": false,
+      "sources": [
+        "ed",
+        "github"
+      ]
+    },
+    "ECDSA": {
+      "severity": "acceptable",
+      "rationale": "NIST-curve ECDSA is an acceptable classical option.",
+      "recommendation": "Keep if needed for compatibility; review post-quantum options separately.",
+      "quantumResistant": false,
+      "sources": [
+        "ssh"
+      ]
+    },
+    "SK-ED": {
+      "severity": "recommended",
+      "rationale": "This is an Ed25519 security-key format; storage and device presence cannot be verified here.",
+      "recommendation": "Keep if needed and maintain tested recovery access.",
+      "quantumResistant": false,
+      "sources": [
+        "ssh"
+      ]
+    },
+    "SK-EC": {
+      "severity": "acceptable",
+      "rationale": "This is an ECDSA security-key format; storage and device presence cannot be verified here.",
+      "recommendation": "Keep if needed and maintain tested recovery access.",
+      "quantumResistant": false,
+      "sources": [
+        "ssh"
+      ]
+    },
+    "HYBRID": {
+      "severity": "recommended",
+      "rationale": "Hybrid ML-DSA-44/Ed25519 is a post-quantum candidate under current assumptions.",
+      "recommendation": "Verify client and destination support before relying on this format.",
+      "quantumResistant": true,
+      "sources": [
+        "hybrid",
+        "pq"
+      ]
+    },
+    "UNKNOWN": {
+      "severity": "unknown",
+      "rationale": "SSHift does not recognise this public-key format.",
+      "recommendation": "Check the exact format and service support manually.",
+      "quantumResistant": null,
+      "sources": [
+        "wire"
+      ]
+    },
+    "INVALID": {
+      "severity": "invalid",
+      "rationale": "The public-key record could not be parsed.",
+      "recommendation": "Compare against the original public key and review manually.",
+      "quantumResistant": null,
+      "sources": [
+        "wire"
+      ]
+    }
+  }
+}
